@@ -164,6 +164,10 @@ img{max-width:100%}
 .frame{position:absolute;left:50%;top:0;width:max(100%,177.78vh);width:max(100%,177.78svh);aspect-ratio:16/9;transform:translateX(-50%);will-change:transform}
 .layer{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none;will-change:transform}
 .arch{transform-origin:50% 100%}
+@media (max-aspect-ratio:16/9){
+  .frame{width:100%;height:100vh;height:100svh;aspect-ratio:auto}
+  .layer{object-fit:cover;object-position:50% 0}
+}
 .cave{position:absolute;inset:0;pointer-events:none}
 .cave-in{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
 /* brand word, sitting in the sky behind the hall */
@@ -897,7 +901,7 @@ img{max-width:100%}
     diveU = u;
     for (const l of SPEC) {
       const y = K(l.y[0], l.y[1], l.y[2], u);
-      const dx = l.half ? (l.half === 'l' ? -l.dx : l.dx) * 100 : 0;
+      const dx = l.half ? (l.half === 'l' ? -l.dx : l.dx) * 100 * Math.max(1, (innerHeight * 16 / 9) / innerWidth) : 0;
       l.el.style.transform = `translate3d(${dx}%,${(y * 100).toFixed(3)}%,0)`;
       if (l.stat || l.word) continue;
       const f = l.fade ? l.fade * Math.min(1, -y * (l.speed || 6)) : 0;
