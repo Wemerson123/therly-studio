@@ -158,21 +158,23 @@ img{max-width:100%}
 
 /* ═════════ 1 · THE DIVE (pinned, scroll-driven, 19 layers) ═════════ */
 .dive{position:relative;height:420vh}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
 .card{position:absolute;inset:0;overflow:hidden;background:var(--lilac-2);opacity:0;transition:opacity .9s ease-out}
 .ready .card{opacity:1}
-.frame{position:absolute;left:50%;top:0;width:max(100%,177.78vh);width:max(100%,177.78svh);aspect-ratio:16/9;transform:translateX(-50%);will-change:transform}
+.frame{position:absolute;left:50%;top:0;width:max(100%,177.78vh);width:max(100%,177.78lvh);aspect-ratio:16/9;transform:translateX(-50%);transform-origin:50% 0;will-change:transform}
 .layer{position:absolute;left:0;top:0;width:100%;height:100%;display:block;max-width:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;pointer-events:none;will-change:transform}
 .arch{transform-origin:50% 100%}
+html.lite .word span{margin-top:calc(var(--wmt)/2);font-size:calc(var(--wfs)/2)}
 @media (max-aspect-ratio:16/9){
-  .frame{width:100%;height:100vh;height:100svh;aspect-ratio:auto}
+  .frame{width:100%;height:100vh;height:100lvh;aspect-ratio:auto}
+  html.lite .frame{width:50%;height:50vh;height:50lvh}
   .layer{object-fit:cover;object-position:50% 0}
 }
 .cave{position:absolute;inset:0;pointer-events:none}
 .cave-in{position:absolute;inset:0;transform-origin:50% 50%;will-change:transform}
 /* brand word, sitting in the sky behind the hall */
 .word{display:flex;justify-content:center;align-items:flex-start}
-.word span{margin-top:6.2vh;margin-top:6.2svh;font-family:var(--display);font-stretch:112%;font-weight:800;font-size:clamp(72px,min(13.2vw,25svh),380px);line-height:.8;letter-spacing:-.045em;color:var(--ink);white-space:nowrap}
+.word span{--wmt:6.2vh;--wfs:clamp(72px,min(13.2vw,25vh),380px);margin-top:var(--wmt);font-family:var(--display);font-stretch:112%;font-weight:800;font-size:var(--wfs);line-height:.8;letter-spacing:-.045em;color:var(--ink);white-space:nowrap}
 
 .halo{text-shadow:0 0 6px rgba(240,238,244,.95),0 0 14px rgba(225,222,236,.9),0 0 22px rgba(225,222,236,.7)}
 .hero-tag,.hero-end{position:absolute;left:0;right:0;z-index:4;padding:0 20px;text-align:center;pointer-events:none;will-change:opacity,transform}
@@ -182,7 +184,7 @@ img{max-width:100%}
 .hero-end h2{margin:0 auto;max-width:17ch;font-family:var(--display);font-stretch:104%;font-weight:700;font-size:clamp(27px,3.5vw,60px);line-height:1.02;letter-spacing:-.035em}
 .hero-end p{margin-top:12px;font-weight:500;font-size:11px;letter-spacing:.34em;text-transform:uppercase;opacity:.82}
 
-.dnav{position:absolute;left:0;right:0;bottom:clamp(14px,3.4vh,34px);z-index:5;display:flex;align-items:center;justify-content:center;gap:clamp(18px,4.2vw,64px)}
+.dnav{position:absolute;left:0;right:0;bottom:clamp(14px,3.4vh,34px);bottom:calc(100lvh - 100dvh + clamp(14px,3.4vh,34px));transition:bottom .25s;z-index:5;display:flex;align-items:center;justify-content:center;gap:clamp(18px,4.2vw,64px)}
 .dnav>*{opacity:0;transform:translateY(10px)}
 .ready .dnav>*{animation:navrise 1s var(--ease) forwards;animation-delay:calc(.25s + var(--i)*.07s)}
 @keyframes navrise{to{opacity:1;transform:none}}
@@ -221,7 +223,7 @@ img{max-width:100%}
 .menu-close{position:absolute;top:22px;right:22px;width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);font-size:18px}
 
 /* ═════════ 2 · DRAW TO REVEAL ═════════ */
-.hero{position:relative;height:100vh;height:100dvh;min-height:520px;overflow:hidden;background:var(--night);color:#fff;isolation:isolate;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}
+.hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:var(--night);color:#fff;isolation:isolate;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:crosshair}
 .hero a,.hero button{cursor:pointer}
 #bg{position:absolute;inset:0;z-index:1;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;pointer-events:none;opacity:0;transition:opacity .9s ease}
 .hero.ready #bg{opacity:1}
@@ -465,11 +467,11 @@ img{max-width:100%}
 }
 @media (max-width:820px){
   :root{--s:1vw}
-  .dnav{flex-wrap:wrap;gap:6px clamp(14px,5vw,26px);padding:0 16px;bottom:max(14px,env(safe-area-inset-bottom))}
+  .dnav{flex-wrap:wrap;gap:6px clamp(14px,5vw,26px);padding:0 16px;bottom:max(14px,env(safe-area-inset-bottom));bottom:calc(100lvh - 100dvh + max(14px,env(safe-area-inset-bottom)))}
   .dnav .logo{order:-1;flex-basis:100%;margin:0;display:flex;justify-content:center}
   .dnav .logo svg{width:40px}
   .dnav a.l{letter-spacing:.24em;padding:8px 0}
-  .word span{margin-top:8.4vh;margin-top:8.4svh;font-size:clamp(60px,20.5vw,170px)}
+  .word span{--wmt:8.4vh;--wfs:clamp(60px,20.5vw,170px)}
   .hero-tag h1{letter-spacing:.2em;white-space:nowrap}
   .hero-tag h1 span{display:none}
   .hdr{padding:14px 16px 0}
@@ -534,7 +536,7 @@ img{max-width:100%}
 }
 @media (max-width:350px){.lbl-long{display:none}}
 @media (max-height:480px) and (orientation:landscape){
-  .dnav{flex-wrap:nowrap;gap:clamp(10px,2.6vw,22px);bottom:10px;padding:0}
+  .dnav{flex-wrap:nowrap;gap:clamp(10px,2.6vw,22px);bottom:10px;bottom:calc(100lvh - 100dvh + 10px);padding:0}
   .dnav .logo{order:0;flex-basis:auto;width:auto}
   .dnav .logo svg{width:34px}
   .dnav a.l{letter-spacing:.2em;padding:6px 0}
@@ -544,7 +546,7 @@ img{max-width:100%}
   .copy{top:70px}.copy h2{font-size:15vh}.gcard-wrap{display:none}.tag{top:52%}
 }
 @media (prefers-reduced-motion:reduce){
-  .dive{height:100vh;height:100svh}
+  .dive{height:100vh;height:100lvh}
   .card,.rise,.rv,.gcard,.gcard img,#bg,#front{transition:none}
   .card{opacity:1}
   .dnav>*{opacity:1;transform:none;animation:none!important}
@@ -679,7 +681,7 @@ img{max-width:100%}
 
 <!-- 5 · work -->
 <section class="sec worksec" id="work" data-tone="light">
-  <img class="sky" src="/assets/scene/sky-2688.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <img class="sky" src="/assets/scene/sky-2688.webp" srcset="/assets/scene/sky-1600.webp 1600w, /assets/scene/sky-2688.webp 2688w" sizes="100vw" alt="" aria-hidden="true" loading="lazy" decoding="async">
   <div class="wrap">
     <div class="rv"><p class="eyebrow"><b>03</b> Selected work</p><h2 class="h">Sites we've designed and built.</h2></div>
     <div class="work rv">
@@ -745,7 +747,7 @@ img{max-width:100%}
 
 <!-- 8 · contact -->
 <section class="contact" id="contact" data-tone="light">
-  <img src="/assets/scene/lake-2688.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <img src="/assets/scene/lake-2688.webp" srcset="/assets/scene/lake-1600.webp 1600w, /assets/scene/lake-2688.webp 2688w" sizes="100vw" alt="" aria-hidden="true" loading="lazy" decoding="async">
   <div>
     <p class="eyebrow rv"><b>06</b> Start a project</p>
     <h2 class="rv">Tell us what you want to build.</h2>
@@ -896,14 +898,35 @@ img{max-width:100%}
   const arch = mk('arch', 'arch'); frame.appendChild(arch);
   const flags = mk('flags'); setMask(flags, 'linear-gradient(to bottom,transparent 1%,#000 13%)'); frame.appendChild(flags);
 
+  /* phones: screen-fitted frame drawn at half size and scaled up (the source images are no sharper than that),
+     and fades painted once instead of repainting a mask on every frame */
+  const stageEl = document.querySelector('.stage'), coarse = matchMedia('(hover:none) and (pointer:coarse)');
+  let lite = null, stageH = innerHeight;
+  function applyMode() {
+    stageH = stageEl.offsetHeight || innerHeight;
+    const now = innerWidth / stageH < 16 / 9 && innerWidth <= 820;
+    if (now === lite) return;
+    lite = now; root.classList.toggle('lite', lite);
+    for (const l of SPEC) {
+      if (l.stat || l.word) continue;
+      l.el._m = undefined;
+      if (!lite) continue;
+      const top = l.band != null ? `transparent ${l.band}%,#000 ${l.band + 1.2}%` : '#000 0%';
+      setMask(l.el, l.band == null && !l.fade ? 'none' : `linear-gradient(to bottom,${top},#000 ${100 - (l.fade || 0)}%,${l.fade ? 'transparent' : '#000'} 100%)`);
+    }
+    arch._m = undefined; cave._m = undefined; cave._c = undefined;
+    if (lite) setMask(cave, 'none');
+    else { cave.style.clipPath = ''; cave.style.webkitClipPath = ''; }
+  }
+
   let diveU = -1;
   function renderDive(u) {
     diveU = u;
     for (const l of SPEC) {
       const y = K(l.y[0], l.y[1], l.y[2], u);
-      const dx = l.half ? (l.half === 'l' ? -l.dx : l.dx) * 100 * Math.max(1, (innerHeight * 16 / 9) / innerWidth) : 0;
+      const dx = l.half ? (l.half === 'l' ? -l.dx : l.dx) * 100 * Math.max(1, (stageH * 16 / 9) / innerWidth) : 0;
       l.el.style.transform = `translate3d(${dx}%,${(y * 100).toFixed(3)}%,0)`;
-      if (l.stat || l.word) continue;
+      if (l.stat || l.word || lite) continue;
       const f = l.fade ? l.fade * Math.min(1, -y * (l.speed || 6)) : 0;
       if (l.band == null && f < .01) { setMask(l.el, 'none'); continue; }
       const top = l.band != null ? `transparent ${l.band}%,#000 ${l.band + 1.2}%` : '#000 0%';
@@ -917,14 +940,15 @@ img{max-width:100%}
     // cave: only ever seen through the arch's opening
     const seal = (1 + (.6 - 1) * as + ay) * 100, feather = 11 * as;
     cave.style.visibility = seal - feather >= 100 ? 'hidden' : 'visible';
-    setMask(cave, `linear-gradient(to bottom,transparent ${(seal - feather).toFixed(2)}%,#000 ${seal.toFixed(2)}%)`);
+    if (lite) { const c = `inset(${Math.max(0, seal - feather * .5).toFixed(2)}% 0 0 0)`; if (cave._c !== c) { cave._c = c; cave.style.clipPath = c; cave.style.webkitClipPath = c; } }
+    else setMask(cave, `linear-gradient(to bottom,transparent ${(seal - feather).toFixed(2)}%,#000 ${seal.toFixed(2)}%)`);
     caveIn.style.transform = `translate3d(0,${(K(.22, .20, 0, u) * 100).toFixed(3)}%,0) scale(${K(.8, .8, 1, u).toFixed(4)})`;
     // flags
     flags.style.transform = `translate3d(0,${(K(.14, .14, 0, u) * 100).toFixed(3)}%,0)`;
     flags.style.opacity = clamp((u - .55) / .35).toFixed(3);
     // frame pan on screens where the picture is taller than the viewport
-    const spare = Math.min(0, innerHeight - frame.offsetHeight);
-    frame.style.transform = `translate3d(-50%,${(spare * .6 * K(0, 1, 1, u)).toFixed(2)}px,0)`;
+    const S = lite ? 2 : 1, spare = Math.min(0, stageH - frame.offsetHeight * S);
+    frame.style.transform = `translate3d(-50%,${(spare * .6 * K(0, 1, 1, u)).toFixed(2)}px,0) scale(${S})`;
     // copy
     const ta = reduce ? 1 : 1 - clamp(u / .12);
     heroTag.style.opacity = ta.toFixed(3);
@@ -1183,7 +1207,7 @@ img{max-width:100%}
   function frameLoop(now) {
     if (lenis) lenis.raf(now);
     const sc = lenis ? lenis.scroll : scrollY, vh = innerHeight;
-    const p = clamp((sc - dive.offsetTop) / Math.max(1, dive.offsetHeight - vh));
+    const p = clamp((sc - dive.offsetTop) / Math.max(1, dive.offsetHeight - stageH));
     if (!reduce && Math.abs(p - lastP) > .00001) { lastP = p; renderDive(clamp((p - .03) / .94)); }
     const past = sc > dive.offsetTop + dive.offsetHeight - vh * .55;
     if (past !== hdr.classList.contains('on')) hdr.classList.toggle('on', past);
@@ -1199,9 +1223,10 @@ img{max-width:100%}
   /* ═════════ boot ═════════ */
   const setNavH = () => root.style.setProperty('--navh', Math.round(dnav.offsetHeight + parseFloat(getComputedStyle(dnav).bottom)) + 'px');
   setNavH();
-  addEventListener('resize', () => { setNavH(); lastP = -1; if (reduce) renderDive(.42); });
+  applyMode();
+  addEventListener('resize', () => { applyMode(); setNavH(); lastP = -1; if (reduce) renderDive(.42); });
   renderDive(reduce ? .42 : 0);
-  if (!reduce && window.Lenis) lenis = new Lenis({ lerp: .085, wheelMultiplier: .9, smoothWheel: true });
+  if (!reduce && window.Lenis && !coarse.matches) lenis = new Lenis({ lerp: .085, wheelMultiplier: .9, smoothWheel: true });
   Promise.race([Promise.all(imgs.map(i => i.decode().catch(() => {}))), new Promise(r => setTimeout(r, 5000))]).then(() => root.classList.add('ready'));
   requestAnimationFrame(frameLoop);
 
