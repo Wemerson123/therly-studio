@@ -100,7 +100,8 @@
     // plain form post (no CORS preflight) with keepalive, so it still goes through if the
     // visitor leaves, and show the thank-you after a few seconds instead of an error.
     const params = new URLSearchParams();
-    for (const [key, value] of Object.entries(body)) params.append(key, value);
+    // FormSubmit turns spaces in field names into "_"; a non-breaking space keeps "Full name" readable.
+    for (const [key, value] of Object.entries(body)) params.append(key.replace(/ /g, '\u00a0'), value);
     const lead = {source, service: body.Service || '', budget: body.Budget || ''};
     let settled = false;
     const showDone = () => {
@@ -121,12 +122,9 @@
     setSending(true);
     const soft = setTimeout(showDone, 8000);
     try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: {Accept: 'application/json'},
-        body: params,
-        keepalive: true
-      });
+      const send = () => fetch(endpoint, {method: 'POST', headers: {Accept: 'application/json'}, body: params, keepalive: true});
+      let res = await send();
+      if (res.status >= 500) res = await send(); // FormSubmit sometimes fails once; try again
       const json = await res.json().catch(() => ({}));
       if (!res.ok || String(json.success) !== 'true') return failOnce(json.message || 'http_' + res.status);
       clearTimeout(soft);
