@@ -96,26 +96,43 @@
     }
     body._replyto = body.email;
 
-    setSending(true);
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20000);
-    try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-        body: JSON.stringify(body),
-        signal: controller.signal
-      });
-      const json = await res.json().catch(() => ({}));
-      if (!res.ok || String(json.success) !== 'true') return fail(json.message || 'http_' + res.status);
+    // FormSubmit can take a long time to answer (88 s seen on 2026-12-22). Send it as a
+    // plain form post (no CORS preflight) with keepalive, so it still goes through if the
+    // visitor leaves, and show the thank-you after a few seconds instead of an error.
+    const params = new URLSearchParams();
+    for (const [key, value] of Object.entries(body)) params.append(key, value);
+    const lead = {source, service: body.Service || '', budget: body.Budget || ''};
+    let settled = false;
+    const showDone = () => {
+      if (settled) return;
+      settled = true;
       card.classList.add('is-done');
       done.focus({preventScroll: true});
       card.scrollIntoView({behavior: 'smooth', block: 'start'});
-      track('generate_lead', {source, service: body.Service || '', budget: body.Budget || ''});
+      track('generate_lead', lead);
+    };
+    const failOnce = reason => {
+      if (settled) return track('quote_submit_error', {reason: 'late_' + reason, source});
+      settled = true;
+      clearTimeout(soft);
+      fail(reason);
+    };
+
+    setSending(true);
+    const soft = setTimeout(showDone, 8000);
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {Accept: 'application/json'},
+        body: params,
+        keepalive: true
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || String(json.success) !== 'true') return failOnce(json.message || 'http_' + res.status);
+      clearTimeout(soft);
+      showDone();
     } catch (err) {
-      fail(err.name === 'AbortError' ? 'timeout' : 'network');
-    } finally {
-      clearTimeout(timer);
+      failOnce('network');
     }
   });
 })();
