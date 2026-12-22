@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3f2f5">
+<title>Free Online Check for Your Business | Therly Studio</title>
+<meta name="description" content="Not selling, or selling less than you should? We check your website, Google profile and Instagram and send you 3 quick fixes. Free, no obligation. Therly Studio, Sunshine Coast.">
+<link rel="canonical" href="https://therly.com.au/check/">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="Everything changed. Your website didn't.">
+<meta property="og:description" content="Free online check: we look at your website, Google profile and Instagram and send you 3 quick fixes.">
+<meta property="og:url" content="https://therly.com.au/check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Therly Studio">
+<meta property="og:locale" content="en_AU">
+<meta property="og:image" content="https://therly.com.au/assets/check/og-check.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/gambetta-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/switzer-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/site-support.css">
+<script src="/assets/analytics.js" defer></script>
+<script src="/assets/check-form.js" defer></script>
+<style>
+@font-face{font-family:Gambetta;font-style:normal;font-weight:300 700;font-display:swap;src:url('/assets/fonts/gambetta-var.woff2') format('woff2')}
+@font-face{font-family:Gambetta;font-style:italic;font-weight:300 700;font-display:swap;src:url('/assets/fonts/gambetta-var-italic.woff2') format('woff2')}
+:root{--serif:'Gambetta',Georgia,serif;--sans:'Switzer','Helvetica Neue',Helvetica,Arial,sans-serif;--paper:#f3f2f5;--ink:#14182a;--ink-2:#353a4f;--mute:#5d6275;--cobalt:#2446e0;--cobalt-d:#1a35b8;--sky:#9fb2ff;--line:rgba(20,24,42,.12);--field:#f1f1f5;--err:#b3261e;--ease:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.55;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+.in{max-width:1160px;margin:0 auto;padding:0 24px}
+.kick{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin:0}
+.kick i{width:9px;height:9px;border-radius:50%;background:var(--cobalt);flex:none}
+h1,h2,h3{font-family:var(--serif);font-weight:420;letter-spacing:-.025em;margin:0;text-wrap:balance}
+h1 em{font-style:italic;font-weight:400;color:var(--cobalt)}
+
+/* top */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.02em}
+.brand svg{width:38px;height:17px;fill:var(--ink)}
+.top-call{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:500;font-size:15px}
+.top-call span{color:var(--mute);font-weight:400}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;border:0;cursor:pointer;transition:background .2s,transform .2s var(--ease),box-shadow .3s}
+.btn:active{transform:scale(.98)}
+.btn-p{background:var(--cobalt);color:#fff;box-shadow:0 16px 32px -14px #2446e0cc}
+.btn-p:hover{background:var(--cobalt-d)}
+.btn-p .arr{transition:transform .35s var(--ease)}
+.btn-p:hover .arr{transform:translateX(4px)}
+.btn-g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn-g:hover{background:var(--ink);color:#fff}
+.btn:focus-visible,.snd:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:center;padding-top:28px;padding-bottom:72px}
+.hero h1{font-size:clamp(48px,6.4vw,92px);line-height:.98;margin:26px 0 24px}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--ink-2);max-width:540px;margin:0 0 32px}
+.lead b{color:var(--ink)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.fine{margin:18px 0 0;font-size:15px;color:var(--mute)}
+
+.phone{position:relative;justify-self:center;width:min(100%,350px);border-radius:46px;background:var(--ink);padding:10px;box-shadow:0 50px 90px -36px rgba(20,24,42,.55),0 0 0 1px rgba(20,24,42,.08)}
+.phone video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:37px;background:#dfe3ea}
+.snd{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 12px 26px -10px rgba(20,24,42,.5);white-space:nowrap}
+.snd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.snd[aria-pressed=true]{background:var(--cobalt);color:#fff}
+
+/* sections */
+.sec{padding-top:84px;padding-bottom:84px}
+.sec-h{font-size:clamp(34px,3.8vw,52px);line-height:1.04;max-width:720px;margin:0 0 34px}
+.two{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.two .sec-h{margin-bottom:14px}
+.sub{margin:0;font-size:clamp(18px,1.6vw,21px);color:var(--ink-2)}
+.list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.list li{padding:22px 0;border-bottom:1px solid var(--line);font-size:clamp(18px,1.6vw,21px);line-height:1.4;color:var(--ink-2)}
+.list li b{color:var(--ink)}
+.list li.worst{color:var(--ink)}
+.list li.worst b{background:linear-gradient(transparent 62%,#c9d3ff 0)}
+
+/* example note */
+.ex{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.ex p.copy{font-size:18px;color:var(--ink-2);max-width:420px;margin:0 0 26px}
+.note{background:#fff;border-radius:22px;padding:30px 32px 28px;box-shadow:0 30px 70px -40px rgba(20,24,42,.45),0 0 0 1px var(--line);font-size:16px}
+.note .meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute);padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.note .meta b{color:var(--ink);font-weight:500}
+.note ol{margin:0;padding-left:22px;display:grid;gap:14px;color:var(--ink-2)}
+.note ol b{color:var(--ink)}
+.note .sig{margin:20px 0 0;color:var(--ink-2)}
+.ex-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:0 0 12px}
+
+/* work */
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.wk{margin:0;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.wk img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.wk figcaption{padding:16px 20px 18px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.wk b{font-size:17px}
+.wk span{color:var(--mute);font-size:15px}
+
+/* form */
+.form-sec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:64px;align-items:start}
+.form-copy{font-size:18px;color:var(--ink-2);max-width:440px;margin:0}
+.form-copy a{white-space:nowrap}
+.who{margin:30px 0 0;padding-top:22px;border-top:1px solid var(--line);max-width:440px;color:var(--ink-2)}
+.who b{display:block;color:var(--ink);font-size:17px}
+
+.card{position:relative;background:#fff;border-radius:30px;padding:36px;box-shadow:0 40px 90px -40px rgba(20,24,42,.4),0 0 0 1px rgba(20,24,42,.05)}
+.card-h{font-size:34px;line-height:1.05;margin:0 0 6px}
+.card-s{font-size:15px;color:var(--mute);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.full{grid-column:1/-1}
+.f{display:grid;gap:6px}
+.f>span{font-size:13px;font-weight:500;color:var(--ink-2)}
+.opt{color:var(--mute);font-weight:400;font-style:normal}
+.f input{width:100%;min-height:52px;border:1px solid transparent;border-radius:14px;background:var(--field);padding:13px 15px;font-size:16px;outline:0;appearance:none;-webkit-appearance:none;transition:border-color .2s,box-shadow .25s var(--ease),background .2s}
+.f input::placeholder{color:#8a8fa3}
+.f input:hover{border-color:var(--line)}
+.f input:focus{border-color:var(--cobalt);background:#fff;box-shadow:0 0 0 4px #2446e01a}
+.f [aria-invalid=true]{border-color:var(--err)!important;background:#fff}
+.err{font-size:13px;font-style:normal;color:var(--err)}
+.err:empty{display:none}
+.sales{border:0;margin:0 0 18px;padding:0;min-width:0}
+.sales legend{padding:0;margin:0 0 10px;font-size:13px;font-weight:500;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--field);font-size:15px;color:var(--ink-2);border:1px solid transparent;transition:background .2s,color .2s,border-color .2s,transform .15s var(--ease);user-select:none}
+.chip:hover span{border-color:var(--line)}
+.chip input:active+span{transform:scale(.96)}
+.chip input:checked+span{background:var(--ink);color:#fff}
+.chip input:focus-visible+span{outline:3px solid var(--cobalt);outline-offset:3px}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mute);margin:18px 0 20px;cursor:pointer;line-height:1.45}
+.consent input{width:18px;height:18px;margin:0;flex:none;accent-color:var(--cobalt)}
+.consent a{color:var(--ink-2)}
+.consent .err{display:block;margin-top:4px}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.submit{width:100%;min-height:58px;border-radius:16px}
+.submit[disabled]{cursor:progress;opacity:.85}
+.spin{width:18px;height:18px;border-radius:50%;border:2px solid #ffffff55;border-top-color:#fff;animation:sp .8s linear infinite;display:none}
+.is-sending .spin{display:block}.is-sending .arr{display:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+.status{margin:14px 0 0;font-size:14px}
+.status:empty{display:none}
+.status.is-error{padding:12px 14px;border-radius:12px;background:#fdecea;color:#7a1712}
+.status.is-error a{color:inherit;font-weight:500}
+.done{display:none;text-align:center;padding:24px 0 6px}
+.card.is-done form,.card.is-done .card-h,.card.is-done .card-s{display:none}
+.card.is-done .done{display:block;animation:rise .7s var(--ease) both}
+.tick{width:76px;height:76px;margin:0 auto 20px;border-radius:50%;background:#e8ecfd;display:grid;place-items:center}
+.tick svg{width:36px;height:36px;stroke:var(--cobalt);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .7s .25s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.done h3{font-size:34px;line-height:1.05;margin:0 0 10px}
+.done p{color:var(--ink-2);margin:0 auto 22px;max-width:360px}
+
+.foot{display:flex;flex-wrap:wrap;gap:4px 24px;padding-top:8px;padding-bottom:40px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.foot a,.foot span{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.foot a:hover{color:var(--ink)}
+
+/* sticky mobile bar */
+.bar{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (min-width:901px){.rv{opacity:0;animation:rise .8s var(--ease) forwards}.rv.d1{animation-delay:.08s}.rv.d2{animation-delay:.16s}.rv.d3{animation-delay:.24s}}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:36px;padding-top:6px;padding-bottom:56px}
+  .hero h1{margin:20px 0 18px}
+  .phone{width:min(78vw,330px)}
+    .work,.two,.ex{grid-template-columns:1fr}
+  .two,.ex{gap:28px}
+  .form-sec{grid-template-columns:1fr;gap:36px}
+  .sec{padding-top:64px;padding-bottom:64px}
+}
+@media (max-width:560px){
+  .in{padding-left:18px;padding-right:18px}
+  .top{padding-top:14px;padding-bottom:14px}
+  .top-call span,.kick-x{display:none}
+  .hero h1{font-size:46px}
+  .ctas .btn{width:100%}
+  .sec-h{margin-bottom:30px}
+  .note{padding:24px 20px}
+  .card{border-radius:24px;padding:26px 18px}
+  .grid{grid-template-columns:1fr}
+  body{padding-bottom:84px}
+  .bar{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(243,242,245,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 -1px 0 var(--line);transition:transform .35s var(--ease)}
+  .bar .btn{flex:1;min-height:52px;padding:0 14px;font-size:15px}
+  .bar .btn-g{flex:0 0 auto}
+  .bar.is-hidden{transform:translateY(110%)}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.rv{opacity:1}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#check-form">Skip to the free check form</a>
+<header class="top in">
+  <a class="brand" href="/" aria-label="Therly Studio home"><svg viewBox="0 0 47 21" aria-hidden="true"><path d="M0 0h21v5h-8v16H8V5H0zM25 0h5v21h-5zM42 0h5v21h-5zM30 8h12v5H30z"/></svg>Therly Studio</a>
+  <a class="top-call" href="tel:+61449938730"><span>Call or text</span>0449 938 730</a>
+</header>
+
+<main>
+  <section class="hero in" aria-labelledby="t">
+    <div>
+      <p class="kick rv"><i></i>Free online check<span class="kick-x"> · Sunshine Coast</span></p>
+      <h1 id="t" class="rv d1">Everything changed. <em>Your website didn't.</em></h1>
+      <p class="lead rv d2">If the phone's gone quiet, it's usually not your work. It's what people find when they look you up. Send me your business name and I'll go through your website, Google profile and Instagram, then tell you <b>3 things to fix</b>. Free, no strings.</p>
+      <div class="ctas rv d2">
+        <a class="btn btn-p" href="#form">Get my free check <span class="arr" aria-hidden="true">→</span></a>
+        <a class="btn btn-g" href="tel:+61449938730">Call or text 0449 938 730</a>
+      </div>
+      <p class="fine rv d3">No website yet? Send it through anyway.</p>
+    </div>
+    <div class="phone rv d3">
+      <video id="koala" src="/assets/check/koala.mp4" poster="/assets/check/koala-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="A koala in a business shirt explains why sales drop when a website stays the same"></video>
+      <button class="snd" type="button" id="snd" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7"/><path d="M19 5a10 10 0 010 14"/></svg><span>Tap for sound</span></button>
+    </div>
+  </section>
+
+  <section class="sec in two" aria-labelledby="pain-h">
+    <div><h2 class="sec-h" id="pain-h">Not selling? Or selling less than you should?</h2><p class="sub">It's usually one of these.</p></div>
+    <ul class="list">
+      <li>The website looks old, or is hard to use on a phone.</li>
+      <li>The Google profile has old photos, a handful of reviews or the wrong hours.</li>
+      <li>The Instagram hasn't been touched in months.</li>
+      <li class="worst">Or there's <b>no website at all</b>, so people who hear about you have nowhere to check you out.</li>
+    </ul>
+  </section>
+
+  <section class="sec in ex" aria-labelledby="ex-h">
+    <div>
+      <h2 class="sec-h" id="ex-h" style="margin-bottom:18px">What you get back</h2>
+      <p class="copy">A short message with 3 specific fixes for your business. Plain English, no jargon, and you can do them yourself if you like.</p>
+      <a class="btn btn-p" href="#form">Get my free check <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <div>
+      <span class="ex-tag">Example</span>
+      <div class="note">
+        <div class="meta"><span>To: <b>a local plumber</b></span><span>Free online check</span></div>
+        <ol>
+          <li><b>Put your phone number at the top of the website.</b> Right now it's only at the bottom of the page.</li>
+          <li><b>Add 10 recent job photos to your Google profile.</b> It has 2, and the newest is from 2022.</li>
+          <li><b>Point your Instagram bio link to your quote page,</b> not the homepage.</li>
+        </ol>
+        <p class="sig">Wemerson, Therly Studio</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec in" aria-labelledby="work-h" style="padding-top:20px">
+    <h2 class="sec-h" id="work-h">A few websites I've built</h2>
+    <div class="work">
+      <figure class="wk"><img src="/assets/check/frank-800.webp" srcset="/assets/check/frank-800.webp 800w, /assets/check/frank-1280.webp 1280w" sizes="(max-width: 900px) 92vw, 360px" width="1280" height="800" loading="lazy" decoding="async" alt="Frank Windscreens website"><figcaption><b>Frank Windscreens</b><span>Cairns</span></figcaption></figure>
+      <figure class="wk"><img src="/assets/check/karen-800.webp" srcset="/assets/check/karen-800.webp 800w, /assets/check/karen-1280.webp 1280w" sizes="(max-width: 900px) 92vw, 360px" width="1280" height="800" loading="lazy" decoding="async" alt="Dr Karen Silva dental website"><figcaption><b>Dr Karen Silva</b><span>Noosaville</span></figcaption></figure>
+      <figure class="wk"><img src="/assets/check/fabeauty-800.webp" srcset="/assets/check/fabeauty-800.webp 800w, /assets/check/fabeauty-1280.webp 1280w" sizes="(max-width: 900px) 92vw, 360px" width="1280" height="800" loading="lazy" decoding="async" alt="Fabeauty beauty salon website"><figcaption><b>Fabeauty</b><span>Maroochydore</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec in form-sec" id="form" aria-labelledby="form-h">
+    <div>
+      <h2 class="sec-h" id="form-h" style="margin-bottom:18px">Send it through</h2>
+      <p class="form-copy">Takes a minute. I'll have a look and get back to you with your 3 fixes. If you'd rather just talk, call or text <a href="tel:+61449938730"><b>0449 938 730</b></a>.</p>
+      <p class="who"><b>Wemerson</b>Therly Studio, Maroochydore. I build websites for local businesses on the Sunshine Coast and around Australia.</p>
+    </div>
+
+    <div class="card" id="check-card">
+      <h3 class="card-h">Let's find out why.</h3>
+      <p class="card-s">Your free online check. No website yet? Leave that field blank.</p>
+      <form id="check-form" action="https://formsubmit.co/hello@therly.com.au" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="New FREE CHECK request — Therly Studio">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://therly.com.au/thanks/">
+        <input type="hidden" name="Offer" value="Free online check (website, Google, Instagram)">
+        <input type="hidden" name="Source" value="">
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <fieldset class="sales">
+          <legend>How are sales right now? <i class="opt">(tap one)</i></legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="Sales right now" value="Not selling"><span>Not selling</span></label>
+            <label class="chip"><input type="radio" name="Sales right now" value="Selling less than I should"><span>Selling less than I should</span></label>
+            <label class="chip"><input type="radio" name="Sales right now" value="Doing OK, want more"><span>Doing OK, want more</span></label>
+            <label class="chip"><input type="radio" name="Sales right now" value="Just starting out"><span>Just starting out</span></label>
+          </div>
+        </fieldset>
+        <div class="grid">
+          <label class="f"><span>Your name</span><input name="Name" autocomplete="name" maxlength="120" required data-msg="Please enter your name."><em class="err" aria-live="polite"></em></label>
+          <label class="f"><span>Business name</span><input name="Business" autocomplete="organization" maxlength="160" required data-msg="Please enter your business name."><em class="err" aria-live="polite"></em></label>
+          <label class="f full"><span>Website or Instagram <i class="opt">(optional)</i></span><input name="Website or Instagram" maxlength="300" placeholder="yourbusiness.com.au or @yourbusiness"></label>
+          <label class="f"><span>Phone</span><input name="Phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" required pattern="[0-9+\(\)\s\-]{8,}" data-msg="Please enter your phone number."><em class="err" aria-live="polite"></em></label>
+          <label class="f"><span>Email <i class="opt">(optional)</i></span><input name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" data-msg="Please check your email."><em class="err" aria-live="polite"></em></label>
+        </div>
+        <label class="consent"><input type="checkbox" name="Consent" value="Agreed to be contacted about this check" required data-msg="Please tick so we can reply."><span>Therly Studio may contact me about my free check. <a href="/privacy/">Privacy</a><em class="err" aria-live="polite"></em></span></label>
+        <button class="btn btn-p submit" type="submit"><span class="spin" aria-hidden="true"></span><span class="lbl">Get my free check</span><span class="arr" aria-hidden="true">→</span></button>
+        <p class="status" role="alert"></p>
+      </form>
+      <div class="done" tabindex="-1" id="check-done">
+        <div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+        <h3>Got it, thanks!</h3>
+        <p>I'll take a look at your business and get back to you with your 3 fixes.</p>
+        <a class="btn btn-g" href="https://www.instagram.com/therlystudio/">Follow us on Instagram</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot in">
+  <span>© 2026 Therly Studio · Maroochydore, Sunshine Coast</span>
+  <a href="mailto:hello@therly.com.au">hello@therly.com.au</a>
+  <a href="/privacy/">Privacy</a>
+  <button class="analytics-preferences" type="button" data-analytics-preferences hidden>Analytics preferences</button>
+</footer>
+
+<nav class="bar" id="bar" aria-label="Quick actions">
+  <a class="btn btn-p" href="#form">Get my free check</a>
+  <a class="btn btn-g" href="tel:+61449938730" aria-label="Call 0449 938 730">Call</a>
+</nav>
+</body>
+</html>
